@@ -1,3 +1,4 @@
+-- Row counts after loading (expected: customers 99,441; orders 99,441; order_items 112,650; payments 103,886; reviews 99,224; products 32,951; sellers 3,095; translation 71)
 SELECT 'customers' AS tbl, COUNT(*) AS row_count FROM customers
 UNION ALL SELECT 'orders', COUNT(*) FROM orders
 UNION ALL SELECT 'order_items', COUNT(*) FROM order_items
@@ -7,8 +8,9 @@ UNION ALL SELECT 'products', COUNT(*) FROM products
 UNION ALL SELECT 'sellers', COUNT(*) FROM sellers
 UNION ALL SELECT 'translation', COUNT(*) FROM product_category_name_translation;
 
+-- Reconciliation: customer whose order was skipped during load (fixed in 01_setup.sql)
 SELECT c.customer_id
-FROM customers C
+FROM customers c
 LEFT JOIN orders o ON o.customer_id = c.customer_id
 WHERE order_id IS NULL;
 
@@ -26,7 +28,7 @@ ORDER BY orders DESC;
 
 -- Check 3: Missing delivery dates
 SELECT COUNT(*) AS total_orders,
-       SUM(order_delivered_customer_date IS NULL) AS not_delivered_yet,
+       SUM(order_delivered_customer_date IS NULL) AS not_delivered_yet
 FROM orders;
 -- 2,965 orders have no delivery date; excluded from delivery-time analysis
 

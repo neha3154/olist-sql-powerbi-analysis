@@ -49,6 +49,7 @@ WHERE o.order_status = 'delivered'
 GROUP BY c.customer_state
 ORDER BY late_pct DESC;
 
+--Q4b: overall late-delivery rate
 SELECT ROUND(100 * SUM(order_delivered_customer_date > order_estimated_delivery_date) / COUNT(*), 2) AS overall_late_pct
 FROM orders
 WHERE order_status = 'delivered'
@@ -153,10 +154,6 @@ FROM cust;
 --Consistent with the Q6 plateau from Apr 2018 (not tested directly).
 --Caveat: delivered orders only, ~2-year window; repeat buyers identified
 --by customer_unique_id.
-
---Caveats to state
---The count uses delivered orders only, and the data covers about 2 years. Customers may return later than the data window.
---Repeat buyers are identified by customer_unique_id. If one person registered under different details, they'd be counted as separate customers, which would understate the repeat rate slightly.
 
 --Q8. Do late deliveries get lower review scores?
 SELECT CASE WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date

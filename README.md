@@ -12,7 +12,7 @@ MySQL 8, VS Code (SQLTools), Power BI Desktop
 ## Dashboard
 [![Olist Dashboard](Dashboard/Olist_Dashboard.png)](Dashboard/Olist_sales_dashboard.pdf)
 
-*Click the image to open the full dashboard as a PDF. The interactive Power BI file is [Olist_sales_dashboard.pbix](Dashboard/Olist_sales_dashboard.pbix) (download and open in Power BI Desktop).*
+*Click the image to open the full dashboard as a PDF. To explore the interactive version (slicers and cross-filtering), [download the Power BI file](https://github.com/neha3154/olist-sql-powerbi-analysis/raw/main/Dashboard/Olist_sales_dashboard.pbix) and open it in Power BI Desktop.*
 
 ## Data quality checks
 - No duplicate order IDs; dates are consistent (no delivery before purchase)
